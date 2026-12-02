@@ -1,0 +1,568 @@
+{
+ "version": 1,
+ "about": "Ingredient dictionary: one entry per ingredient, with the label spellings (terms are regular-expression fragments, matched on lower-case text) and INS codes. Rules match categories, never raw text. Add a synonym here, not in code. Tests: IngredientDictionaryTest, SnapshotTest.",
+ "categories": {
+  "added_sugar": {
+   "label": "added sugar",
+   "word_boundary": true,
+   "negate_before": [
+    "no added ",
+    "no "
+   ],
+   "negate_after": "[ -]?free",
+   "item_exclude": "sugar[- ]free|no added sugar"
+  },
+  "palm_fat": {
+   "label": "palm fat",
+   "negate_before": [
+    "no ",
+    "free "
+   ]
+  },
+  "hydrogenated_fat": {
+   "label": "hydrogenated fat"
+  },
+  "refined_flour": {
+   "label": "refined flour"
+  },
+  "whole_grain": {
+   "label": "whole grain"
+  },
+  "non_sugar_sweetener": {
+   "label": "non-sugar sweetener"
+  },
+  "caffeine": {
+   "label": "caffeine"
+  },
+  "synthetic_colour": {
+   "label": "colour"
+  },
+  "caramel_colour": {
+   "label": "caramel colour"
+  },
+  "flavour_enhancer": {
+   "label": "flavour enhancer"
+  },
+  "preservative": {
+   "label": "preservative"
+  },
+  "antioxidant": {
+   "label": "antioxidant"
+  },
+  "artificial_flavour": {
+   "label": "artificial flavour"
+  }
+ },
+ "ingredients": [
+  {
+   "id": "sugar",
+   "name": "sugar",
+   "category": "added_sugar",
+   "terms": [
+    "sugar"
+   ]
+  },
+  {
+   "id": "brown_sugar",
+   "name": "brown sugar",
+   "category": "added_sugar",
+   "terms": [
+    "brown sugar"
+   ]
+  },
+  {
+   "id": "cane_sugar",
+   "name": "cane sugar",
+   "category": "added_sugar",
+   "terms": [
+    "cane sugar"
+   ]
+  },
+  {
+   "id": "sugar_syrup",
+   "name": "sugar syrup",
+   "category": "added_sugar",
+   "terms": [
+    "sugar syrup"
+   ]
+  },
+  {
+   "id": "invert_syrup",
+   "name": "invert syrup",
+   "category": "added_sugar",
+   "terms": [
+    "invert sugar syrup",
+    "invert syrup",
+    "invert sugar"
+   ]
+  },
+  {
+   "id": "liquid_glucose",
+   "name": "liquid glucose",
+   "category": "added_sugar",
+   "terms": [
+    "liquid glucose",
+    "glucose syrup"
+   ]
+  },
+  {
+   "id": "corn_syrup",
+   "name": "corn syrup",
+   "category": "added_sugar",
+   "terms": [
+    "corn syrup"
+   ]
+  },
+  {
+   "id": "dextrose",
+   "name": "dextrose",
+   "category": "added_sugar",
+   "terms": [
+    "dextrose"
+   ]
+  },
+  {
+   "id": "fructose",
+   "name": "fructose",
+   "category": "added_sugar",
+   "terms": [
+    "fructose"
+   ]
+  },
+  {
+   "id": "golden_syrup",
+   "name": "golden syrup",
+   "category": "added_sugar",
+   "terms": [
+    "golden syrup"
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "honey",
+   "category": "added_sugar",
+   "terms": [
+    "honey"
+   ]
+  },
+  {
+   "id": "jaggery",
+   "name": "jaggery",
+   "category": "added_sugar",
+   "terms": [
+    "jaggery"
+   ],
+   "note": "gur; still a free sugar"
+  },
+  {
+   "id": "molasses",
+   "name": "molasses",
+   "category": "added_sugar",
+   "terms": [
+    "molasses",
+    "treacle"
+   ]
+  },
+  {
+   "id": "date_syrup",
+   "name": "date syrup",
+   "category": "added_sugar",
+   "terms": [
+    "date syrup"
+   ]
+  },
+  {
+   "id": "maltose_syrup",
+   "name": "maltose syrup",
+   "category": "added_sugar",
+   "terms": [
+    "maltose syrup"
+   ]
+  },
+  {
+   "id": "sucrose",
+   "name": "sucrose",
+   "category": "added_sugar",
+   "terms": [
+    "sucrose"
+   ]
+  },
+  {
+   "id": "glucose",
+   "name": "glucose",
+   "category": "added_sugar",
+   "terms": [
+    "(?<!cultured )(?<!liquid )glucose(?! syrup)"
+   ],
+   "note": "bare glucose / glucose powder; 'cultured glucose' is a preservative ingredient"
+  },
+  {
+   "id": "palm_oil",
+   "name": "palm oil",
+   "category": "palm_fat",
+   "terms": [
+    "palm oil",
+    "palmolein",
+    "palmolien",
+    "palm olein",
+    "palm superolein",
+    "palm fat",
+    "\\(palm\\)",
+    "[(,&] ?palm ?[,)&]"
+   ]
+  },
+  {
+   "id": "palm_kernel",
+   "name": "palm kernel oil",
+   "category": "palm_fat",
+   "terms": [
+    "palm kernel"
+   ]
+  },
+  {
+   "id": "palm_stearin",
+   "name": "palm stearin",
+   "category": "palm_fat",
+   "terms": [
+    "palm stearin"
+   ]
+  },
+  {
+   "id": "partially_hydrogenated",
+   "name": "partly hydrogenated fat",
+   "category": "hydrogenated_fat",
+   "terms": [
+    "partially hydrogenated[a-z ]{0,25}"
+   ]
+  },
+  {
+   "id": "hydrogenated_fat",
+   "name": "hydrogenated fat",
+   "category": "hydrogenated_fat",
+   "terms": [
+    "(?<!non[- ])hydrogenated (vegetable )?(oil|fat)s?",
+    "(vegetable|bakery) shortening"
+   ]
+  },
+  {
+   "id": "vanaspati",
+   "name": "vanaspati",
+   "category": "hydrogenated_fat",
+   "terms": [
+    "vanaspati"
+   ]
+  },
+  {
+   "id": "maida",
+   "name": "maida",
+   "category": "refined_flour",
+   "terms": [
+    "maida",
+    "refined (wheat )?flour"
+   ]
+  },
+  {
+   "id": "whole_wheat",
+   "name": "whole wheat",
+   "category": "whole_grain",
+   "terms": [
+    "whole ?wheat",
+    "\\batta\\b",
+    "whole grain",
+    "wholegrain",
+    "brown rice"
+   ]
+  },
+  {
+   "id": "sucralose",
+   "name": "sucralose",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "sucralose"
+   ],
+   "ins": [
+    "955"
+   ]
+  },
+  {
+   "id": "aspartame",
+   "name": "aspartame",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "aspartame"
+   ],
+   "ins": [
+    "951"
+   ]
+  },
+  {
+   "id": "acesulfame_k",
+   "name": "acesulfame K",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "acesulfame"
+   ],
+   "ins": [
+    "950"
+   ]
+  },
+  {
+   "id": "saccharin",
+   "name": "saccharin",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "saccharin"
+   ],
+   "ins": [
+    "954"
+   ]
+  },
+  {
+   "id": "cyclamate",
+   "name": "cyclamate",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "cyclamate"
+   ],
+   "ins": [
+    "952"
+   ]
+  },
+  {
+   "id": "neotame",
+   "name": "neotame",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "neotame"
+   ],
+   "ins": [
+    "961"
+   ]
+  },
+  {
+   "id": "steviol_glycosides",
+   "name": "stevia",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "steviol glycosides?",
+    "stevia"
+   ],
+   "ins": [
+    "960"
+   ],
+   "note": "in WHO 2023 non-sugar sweetener guideline"
+  },
+  {
+   "id": "thaumatin",
+   "name": "thaumatin",
+   "category": "non_sugar_sweetener",
+   "terms": [
+    "thaumatin"
+   ],
+   "ins": [
+    "957"
+   ]
+  },
+  {
+   "id": "caffeine",
+   "name": "caffeine",
+   "category": "caffeine",
+   "terms": [
+    "caffeine"
+   ]
+  },
+  {
+   "id": "tartrazine",
+   "name": "tartrazine",
+   "category": "synthetic_colour",
+   "terms": [
+    "tartrazine"
+   ],
+   "ins": [
+    "102"
+   ],
+   "e_number": true
+  },
+  {
+   "id": "sunset_yellow",
+   "name": "sunset yellow",
+   "category": "synthetic_colour",
+   "terms": [
+    "sunset yellow"
+   ],
+   "ins": [
+    "110"
+   ],
+   "e_number": true
+  },
+  {
+   "id": "carmoisine",
+   "name": "carmoisine",
+   "category": "synthetic_colour",
+   "terms": [
+    "carmoisine"
+   ],
+   "ins": [
+    "122"
+   ],
+   "e_number": true
+  },
+  {
+   "id": "ponceau_4r",
+   "name": "ponceau 4R",
+   "category": "synthetic_colour",
+   "terms": [
+    "ponceau"
+   ],
+   "ins": [
+    "124"
+   ],
+   "e_number": true
+  },
+  {
+   "id": "allura_red",
+   "name": "allura red",
+   "category": "synthetic_colour",
+   "terms": [
+    "allura"
+   ],
+   "ins": [
+    "129"
+   ],
+   "e_number": true
+  },
+  {
+   "id": "brilliant_blue",
+   "name": "brilliant blue",
+   "category": "synthetic_colour",
+   "terms": [
+    "brilliant blue"
+   ],
+   "ins": [
+    "133"
+   ]
+  },
+  {
+   "id": "fast_green",
+   "name": "fast green",
+   "category": "synthetic_colour",
+   "terms": [
+    "fast green"
+   ],
+   "ins": [
+    "143"
+   ]
+  },
+  {
+   "id": "synthetic_colour",
+   "name": "synthetic colour",
+   "category": "synthetic_colour",
+   "terms": [
+    "(?<!no )(?<!no added )(artificial|synthetic( food)?) colou?rs?"
+   ]
+  },
+  {
+   "id": "caramel_colour",
+   "name": "caramel colour",
+   "category": "caramel_colour",
+   "terms": [
+    "caramel colou?r",
+    "colou?r(s|ants?)? ?\\(?(ins |e ?)?150[a-d]?\\b"
+   ],
+   "ins": [
+    "150[a-d]?"
+   ],
+   "e_number": true
+  },
+  {
+   "id": "msg",
+   "name": "MSG",
+   "category": "flavour_enhancer",
+   "terms": [
+    "monosodium glutamate",
+    "\\bmsg\\b"
+   ],
+   "ins": [
+    "621"
+   ]
+  },
+  {
+   "id": "ins_627_631",
+   "name": "INS 627/631",
+   "category": "flavour_enhancer",
+   "terms": [
+    "disodium (guanylate|inosinate)"
+   ],
+   "ins": [
+    "627",
+    "631",
+    "635"
+   ]
+  },
+  {
+   "id": "benzoate",
+   "name": "benzoate",
+   "category": "preservative",
+   "terms": [
+    "benzoate"
+   ],
+   "ins": [
+    "21[01]"
+   ]
+  },
+  {
+   "id": "sorbate",
+   "name": "sorbate",
+   "category": "preservative",
+   "terms": [
+    "sorbate",
+    "sorbic acid"
+   ],
+   "ins": [
+    "20[02]"
+   ]
+  },
+  {
+   "id": "bht",
+   "name": "BHT",
+   "category": "antioxidant",
+   "terms": [
+    "\\bbht\\b"
+   ],
+   "ins": [
+    "321"
+   ]
+  },
+  {
+   "id": "tbhq",
+   "name": "TBHQ",
+   "category": "antioxidant",
+   "terms": [
+    "\\btbhq\\b"
+   ],
+   "ins": [
+    "319"
+   ]
+  },
+  {
+   "id": "bha",
+   "name": "BHA",
+   "category": "antioxidant",
+   "terms": [
+    "\\bbha\\b",
+    "butylated hydroxyanisole"
+   ],
+   "ins": [
+    "320"
+   ]
+  },
+  {
+   "id": "artificial_flavour",
+   "name": "artificial flavour",
+   "category": "artificial_flavour",
+   "terms": [
+    "(?<!no )(?<!no added )artificial flavou?r"
+   ]
+  }
+ ]
+}

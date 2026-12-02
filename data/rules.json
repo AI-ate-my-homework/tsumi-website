@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "about": "Rules and thresholds. All amounts per 100 g unless a condition says basis=per_serving. Conditions: all/any/not, ingredient_in_category (+max_position, top_level_only, min_percent, as), nutrient (+basis, op, value; a missing value never passes), has (ingredients | serving | nutrient name). Levels: 1 info (yellow), 2 warning (orange), 3 high (red). Templates use {fact}; a template is used only when all its facts are known. Rules kept in Kotlin (need list structure): see kotlin_rules. Checked by RuleBookTest, GoldenTest, SnapshotTest.",
+ "thresholds": {
+  "sugar_high_g": {
+   "value": 20,
+   "source": "ICMR-NIN 2024 'high' (decided 2026-11-18)"
+  },
+  "sugar_med_g": {
+   "value": 10,
+   "source": "ICMR-NIN 2024"
+  },
+  "drink_sugar_high_g": {
+   "value": 10,
+   "source": "Drinks, per 100 ml: half the food limit, as UK FSA front-of-pack does for drinks (food high 20 g)"
+  },
+  "drink_sugar_med_g": {
+   "value": 5,
+   "source": "Drinks, per 100 ml: half the food 'medium' limit"
+  },
+  "drink_sugar_low_g": {
+   "value": 2.5,
+   "source": "UK FSA front-of-pack 'low' for drinks"
+  },
+  "sugar_low_g": {
+   "value": 5,
+   "source": "UK FSA front-of-pack 'low'"
+  },
+  "satfat_high_g": {
+   "value": 5,
+   "source": "UK FSA / FSSAI draft"
+  },
+  "satfat_med_g": {
+   "value": 3,
+   "source": "ICMR-NIN 2024"
+  },
+  "satfat_low_g": {
+   "value": 1.5,
+   "source": "UK FSA 'low'"
+  },
+  "sodium_high_mg": {
+   "value": 600,
+   "source": "UK FSA / FSSAI draft"
+  },
+  "sodium_med_mg": {
+   "value": 300,
+   "source": "UK FSA"
+  },
+  "trans_fat_high_g": {
+   "value": 0.5,
+   "source": "label 'trans fat free' limit"
+  },
+  "energy_high_kcal": {
+   "value": 400,
+   "source": "energy-dense processed food"
+  },
+  "energy_med_kcal": {
+   "value": 300,
+   "source": "energy-dense processed food"
+  },
+  "fibre_good_g": {
+   "value": 3,
+   "source": "ICMR-NIN 'source of fibre'"
+  },
+  "protein_good_g": {
+   "value": 6,
+   "source": "reasonable protein content"
+  },
+  "satfat_day_g": {
+   "value": 22,
+   "source": "WHO <10% of 2,000 kcal"
+  },
+  "sodium_day_mg": {
+   "value": 2000,
+   "source": "WHO <5 g salt a day"
+  },
+  "added_sugar_serving_g": {
+   "value": 6,
+   "source": "EXAMPLE ONLY: a quarter of WHO's 25 g/day ideal; needs reviewer sign-off"
+  }
+ },
+ "kotlin_rules": [
+  "trans_fat",
+  "sugar",
+  "palm_oil",
+  "maida",
+  "additives"
+ ],
+ "rules": [
+  {
+   "id": "sat_fat",
+   "level": 2,
+   "priority": {
+    "base": 200,
+    "scale": 10,
+    "of": "value",
+    "per": "$satfat_high_g"
+   },
+   "when": {
+    "nutrient": "sat_fat_g",
+    "op": ">",
+    "value": "$satfat_high_g"
+   },
+   "facts": {
+    "g": "fmt(value)",
+    "daily": "pct(value, $satfat_day_g)"
+   },
+   "templates": [
+    "{g} g saturated fat per 100 g",
+    "High saturated fat: {g} g per 100 g",
+    "100 g: {daily}% of daily sat fat guide"
+   ],
+   "detail": "UK front-of-pack labels mark over 5 g per 100 g as high. WHO advises keeping saturated fat under 10% of daily energy, about 22 g on a 2,000 kcal diet.",
+   "source": "UK FSA FOP; WHO"
+  },
+  {
+   "id": "sodium",
+   "level": 2,
+   "priority": {
+    "base": 200,
+    "scale": 10,
+    "of": "value",
+    "per": "$sodium_high_mg"
+   },
+   "when": {
+    "nutrient": "sodium_mg",
+    "op": ">",
+    "value": "$sodium_high_mg"
+   },
+   "facts": {
+    "mg": "round(value)",
+    "salt": "salt(value)",
+    "daily": "pct(value, $sodium_day_mg)"
+   },
+   "templates": [
+    "{mg} mg sodium per 100 g",
+    "About {salt} g salt in every 100 g",
+    "100 g: {daily}% of WHO daily salt limit",
+    "High salt: {salt} g per 100 g"
+   ],
+   "detail": "WHO advises under 5 g of salt (2,000 mg sodium) a day. UK labels mark over 600 mg sodium per 100 g as high.",
+   "source": "WHO; UK FSA FOP"
+  },
+  {
+   "id": "sweetener",
+   "level": 1,
+   "priority": {
+    "base": 115
+   },
+   "when": {
+    "ingredient_in_category": "non_sugar_sweetener"
+   },
+   "facts": {
+    "name": "match_name",
+    "names": "match_names"
+   },
+   "templates": [
+    "Sweetened with {name}",
+    "Non-sugar sweetener: {name}",
+    "Uses {name}, a non-sugar sweetener"
+   ],
+   "detail": "Listed: {names}. WHO (2023) advises against using non-sugar sweeteners to control body weight.",
+   "source": "WHO 2023 NSS guideline"
+  },
+  {
+   "id": "caffeine",
+   "level": 1,
+   "priority": {
+    "base": 105
+   },
+   "when": {
+    "ingredient_in_category": "caffeine"
+   },
+   "templates": [
+    "Contains caffeine",
+    "Caffeine is listed"
+   ],
+   "detail": "Worth knowing if you limit caffeine, for example for children or in pregnancy.",
+   "source": "FSSAI caffeine labelling"
+  },
+  {
+   "id": "added_sugar_serving",
+   "enabled": false,
+   "level": 2,
+   "priority": {
+    "base": 190
+   },
+   "when": {
+    "nutrient": "added_sugar_g",
+    "basis": "per_serving",
+    "op": ">",
+    "value": "$added_sugar_serving_g"
+   },
+   "facts": {
+    "g": "fmt(value)"
+   },
+   "templates": [
+    "{g} g added sugar per serving"
+   ],
+   "detail": "EXAMPLE rule (off): added sugar in one declared serving. Per-serving rules only run when the serving size is known.",
+   "source": "example"
+  },
+  {
+   "id": "sugar_plus_sweetener",
+   "enabled": false,
+   "level": 1,
+   "priority": {
+    "base": 116
+   },
+   "when": {
+    "all": [
+     {
+      "ingredient_in_category": "non_sugar_sweetener",
+      "as": "nss"
+     },
+     {
+      "ingredient_in_category": "added_sugar",
+      "top_level_only": true,
+      "max_position": 3,
+      "as": "sugar"
+     }
+    ]
+   },
+   "facts": {
+    "nss": "nss_name",
+    "sugar": "sugar_name",
+    "ord": "sugar_ord"
+   },
+   "templates": [
+    "{sugar} ({ord}) and {nss} both used"
+   ],
+   "detail": "EXAMPLE rule (off): sweetened with a sugar early in the list and a non-sugar sweetener.",
+   "source": "example"
+  }
+ ]
+}
