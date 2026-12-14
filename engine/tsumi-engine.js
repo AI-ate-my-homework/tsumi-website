@@ -433,10 +433,18 @@
       return { grade, score: combined, nutritionScore: nScore, ingredientScore: iScore, cap, full: nScore !== null };
     }
 
+    /** Drops physically impossible values per 100 g or ml (the app's Nutrients.sane). */
+    function sane(n) {
+      const ok = (v, max) => (v === null || v === undefined || Number.isNaN(v) || v < 0 || v > max) ? null : v;
+      return Object.assign({}, n, { sugarG: ok(n.sugarG, 100), satFatG: ok(n.satFatG, 100), sodiumMg: ok(n.sodiumMg, 39300),
+        transFatG: ok(n.transFatG, 100), energyKcal: ok(n.energyKcal, 950), fibreG: ok(n.fibreG, 100), proteinG: ok(n.proteinG, 100),
+        addedSugarG: ok(n.addedSugarG, 100), fatG: ok(n.fatG, 100), carbsG: ok(n.carbsG, 100) });
+    }
+
     /** The single assessment of one product (the app's Assessment.assess). */
     function assess({ ingredients, nutrients, title = '' }) {
       const ing = ingredients && ingredients.trim() ? ingredients : null;
-      let n = nutrients || null;
+      let n = nutrients ? sane(nutrients) : null;
       if (n && Drinks.isDrink(title, ing)) n = Object.assign({}, n, { liquid: true });
       const hasNumbers = !!n && [n.sugarG, n.satFatG, n.sodiumMg, n.transFatG, n.energyKcal].some(nn);
       const grey = (kind, quality = null) => ({ grade: 'GREY', kind, alerts: [], score: null, quality });
