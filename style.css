@@ -1,7 +1,4 @@
-/* Hallmark · shape: pinned story, then a feature run · genre: playful · theme: brand · redesign: full
- * paper: oklch(96% 0.015 89) · accent: oklch(32% 0.055 160) · display: Bricolage Grotesque · body: Plus Jakarta Sans · hero: pinned chapter, the pea at the right, head on the left · nav: edge-aligned wordmark, four links, one action · footer: the wordmark over the credits · signature: the pea changes face and colour as you scroll, with the real number behind it
- * axes: ivory/bricolage/forest · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, a pinned four-stage story has many moving parts; every stage is plain stacked content without scroll timelines, motion or width */
+/* The website in the app's look: ui/theme/Theme.kt colours, ui/Components.kt shapes, ui/CutPaper.kt art. */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -27,107 +24,50 @@ a { color: var(--color-focus); }
 .btn--ghost { background: transparent; color: var(--color-accent); }
 .btn--ghost:hover { background: var(--color-good-soft); border-color: var(--color-accent); }
 .btn--small { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
-.story__text .btn, .split .btn { margin-top: var(--space-lg); }
+.split .btn { margin-top: var(--space-lg); }
 
 /* ---------- nav and wordmark ---------- */
-.nav { background: var(--color-paper); position: relative; z-index: var(--z-sticky-nav); }
+.nav { position: absolute; inset-inline: 0; z-index: var(--z-sticky-nav); }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 800 var(--text-xl) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); text-decoration: none; }
 .nav__links { display: flex; gap: var(--space-lg); }
 .nav__links a { color: var(--color-ink); text-decoration: none; font-size: var(--text-sm); font-weight: 600; }
 .nav__links a:hover { color: var(--color-focus); text-decoration: underline; }
-.pea-slot svg, .pea svg { width: 100%; height: auto; }
-.pea-slot { display: inline-block; line-height: 0; }
 
-/* ---------- the pea story ---------- */
-/* Base: four stacked stages, each with its colour, number and pea. This is the finished page. */
-.story__stage { --soft: var(--color-paper); --giant: transparent; background: var(--soft); }
-.story__stage--good { --soft: var(--color-good-soft); --giant: var(--color-good-giant); }
-.story__stage--check { --soft: var(--color-check-soft); --giant: var(--color-check-giant); }
-.story__stage--closer { --soft: var(--color-closer-soft); --giant: var(--color-closer-giant); }
-.story__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: var(--gap-columns); padding-block: var(--space-2xl); }
-.story__stage--hello .story__in { min-height: calc(100svh - 72px); padding-block: var(--space-lg) var(--space-2xl); }
-.story__stage h2 { font-size: var(--text-display); max-width: 11ch; }
-.story__text .lead { margin-top: var(--space-md); max-width: 30ch; font-size: var(--text-lead); color: var(--color-ink-2); }
-.story__art { position: relative; display: grid; place-items: center; min-height: 440px; isolation: isolate; }
-.pea { display: block; width: clamp(200px, 22vw, 300px); position: relative; z-index: var(--z-raised); }
-.giant ~ .pea { align-self: end; margin-top: var(--space-3xl); }
-/* The number sits high, so the pea only overlaps the foot of the digits: the whole value stays readable. */
-.giant { position: absolute; inset: 0 0 auto; z-index: var(--z-base); display: grid; place-items: start center; font: 800 var(--text-giant) / 0.9 var(--font-display);
-  letter-spacing: -0.04em; color: var(--giant); white-space: nowrap; pointer-events: none; }
-.pea--hello { width: clamp(220px, 26vw, 340px); }
-.bubble { position: absolute; top: 6%; right: 2%; z-index: var(--z-raised); padding: var(--space-sm) var(--space-md); border-radius: 22px 22px 22px 6px;
-  background: var(--color-paper-2); box-shadow: var(--shadow-soft); font: 800 var(--text-lg) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); rotate: 4deg; }
-.chips { position: absolute; inset: 0; z-index: var(--z-raised); margin: 0; padding: 0; list-style: none; pointer-events: none; }
-.chips li { position: absolute; padding: var(--space-xs) var(--space-sm); border-radius: 12px; background: var(--color-paper-2); box-shadow: var(--shadow-soft);
-  font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); white-space: nowrap; }
-.chips li:nth-child(1) { top: 60%; left: -2%; rotate: -4deg; }
-.chips li:nth-child(2) { top: 72%; right: -2%; rotate: 3deg; }
-.chips li:nth-child(3) { bottom: 2%; left: 6%; rotate: 2deg; }
-.chips li:nth-child(4) { bottom: -4%; right: 10%; rotate: -3deg; }
+/* ---------- the welcome story (story.js) ---------- */
+.pea, .pea-slot { display: inline-block; line-height: 0; cursor: pointer; }
+.pea canvas, .pea-slot canvas { display: block; }
+.story { background: var(--color-pea); }
+.story__scene { display: none; }
+.story__text { padding-block: var(--space-3xl) var(--space-2xl); }
+.beat { padding-block: var(--space-lg); }
+.beat h1, .beat h2 { max-width: 11ch; font-size: var(--text-display); }
+.beat .lead { margin-top: var(--space-md); max-width: 30ch; color: var(--color-ink); }
+.dots { display: none; }
 
-/* The one entrance: the pea arrives once, on load. */
-@media (prefers-reduced-motion: no-preference) {
-  .pea--hello svg { animation: pea-in var(--dur-long) var(--ease-spring) both; transform-origin: 50% 90%; }
-  @keyframes pea-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-}
+.story--live { height: 480svh; }
+.story--live .story__pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.story--live .story__scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: pointer; }
+.story--live .story__text { position: relative; z-index: var(--z-raised); display: grid; align-content: center; height: 84svh; padding-block: 0; pointer-events: none; }
+.story--live .beat { grid-area: 1 / 1; align-self: center; max-width: 34rem; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity 120ms, visibility 0s 120ms, transform 0s 120ms; }
+.story--live .beat.is-on { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity 200ms 160ms, transform 520ms var(--ease-pop) 160ms; }
+/* the app's StepDots */
+.story--live .dots { position: absolute; left: var(--gutter); bottom: 6svh; display: flex; gap: var(--space-xs); }
+.dots i { width: 9px; height: 9px; border-radius: 9px; background: color-mix(in srgb, var(--color-accent) 22%, transparent); transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short); }
+.dots i.is-on { width: 26px; background: var(--color-accent); }
 
-/* Pointer: the pea's eyes follow it (site.js) and it blinks. */
-.ts-eyes { transform-box: fill-box; transform-origin: center; transition: translate var(--dur-short) var(--ease-out); }
-@media (prefers-reduced-motion: no-preference) {
-  .pea .ts-eyes { animation: blink 5.2s infinite; }
-  @keyframes blink { 0%, 93%, 100% { scale: 1 1; } 95% { scale: 1 0.1; } }
-}
-
-/* The one scroll pattern: a pinned chapter. The pea stays put; colour, number, face and words change. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
-    .story { height: 440svh; view-timeline: --story block; }
-    .story__pin { position: sticky; top: 0; height: 100svh; overflow: clip;
-      animation: story-bg linear both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
-    .story__stage { position: absolute; inset: 0; background: transparent;
-      animation: linear both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
-    .story__in, .story__stage--hello .story__in { min-height: 100svh; padding-block: var(--space-xl); }
-    .story__stage--hello { animation-name: st-hello; }
-    .story__stage--good { animation-name: st-good; }
-    .story__stage--check { animation-name: st-check; }
-    .story__stage--closer { animation-name: st-closer; }
-    .story__stage .pea, .story__stage .giant, .story__stage .chips { animation: linear both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
-    .story__stage--good .pea { animation-name: pea-good; }
-    .story__stage--check .pea { animation-name: pea-check; }
-    .story__stage--closer .pea { animation-name: pea-closer; }
-    .story__stage--good .giant { animation-name: giant-good; }
-    .story__stage--check .giant { animation-name: giant-check; }
-    .story__stage--closer .giant { animation-name: giant-closer; }
-    .story__stage--good .chips { animation-name: chips-good; }
-    .story__stage--check .chips { animation-name: chips-check; }
-    .story__stage--closer .chips { animation-name: chips-closer; }
-
-    @keyframes story-bg {
-      0%, 18% { background-color: var(--color-paper); }
-      26%, 44% { background-color: var(--color-good-soft); }
-      52%, 69% { background-color: var(--color-check-soft); }
-      77%, 100% { background-color: var(--color-closer-soft); }
-    }
-    @keyframes st-hello { 0%, 18% { opacity: 1; visibility: visible; } 24%, 100% { opacity: 0; visibility: hidden; } }
-    @keyframes st-good { 0%, 20% { opacity: 0; visibility: hidden; } 26%, 44% { opacity: 1; visibility: visible; } 50%, 100% { opacity: 0; visibility: hidden; } }
-    @keyframes st-check { 0%, 46% { opacity: 0; visibility: hidden; } 52%, 69% { opacity: 1; visibility: visible; } 75%, 100% { opacity: 0; visibility: hidden; } }
-    @keyframes st-closer { 0%, 71% { opacity: 0; visibility: hidden; } 77%, 100% { opacity: 1; visibility: visible; } }
-
-    /* The pea squashes into each new face */
-    @keyframes pea-good { 0%, 20% { transform: scale(0.6); } 25% { transform: scale(1.08, 0.92); } 28%, 100% { transform: none; } }
-    @keyframes pea-check { 0%, 46% { transform: scale(0.6); } 51% { transform: scale(1.08, 0.92); } 54%, 100% { transform: none; } }
-    @keyframes pea-closer { 0%, 71% { transform: scale(0.6); } 76% { transform: scale(1.08, 0.92); } 79% { transform: none; } 83% { transform: translateX(-6px); } 86% { transform: translateX(6px); } 89%, 100% { transform: none; } }
-    /* The number rises up behind it */
-    @keyframes giant-good { 0%, 20% { transform: translateY(18%); } 28%, 44% { transform: none; } 50%, 100% { transform: translateY(-14%); } }
-    @keyframes giant-check { 0%, 46% { transform: translateY(18%); } 54%, 69% { transform: none; } 75%, 100% { transform: translateY(-14%); } }
-    @keyframes giant-closer { 0%, 71% { transform: translateY(18%); } 79%, 100% { transform: none; } }
-    /* The label words drift in toward the pea */
-    @keyframes chips-good { 0%, 20% { transform: scale(1.18); } 30%, 100% { transform: none; } }
-    @keyframes chips-check { 0%, 46% { transform: scale(1.18); } 56%, 100% { transform: none; } }
-    @keyframes chips-closer { 0%, 71% { transform: scale(1.18); } 81%, 100% { transform: none; } }
-  }
-}
+/* ---------- the three verdicts ---------- */
+.verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.verdict { padding: var(--space-lg); border-radius: 34px; }
+.verdict--good { background: var(--color-good-soft); }
+.verdict--check { background: var(--color-check-soft); }
+.verdict--closer { background: var(--color-closer-soft); }
+.verdict .pea { width: 150px; }
+.verdict h3 { margin-top: var(--space-md); font-size: var(--text-xl); }
+.verdict__num { margin-top: var(--space-2xs); font: 800 var(--text-2xl) / 1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.verdict > p:not(.verdict__num) { margin-top: var(--space-xs); color: var(--color-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.chips li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-2); font-size: var(--text-xs); font-weight: 600; }
 
 /* ---------- sections ---------- */
 .band { padding-block: var(--section-gap-s); }
@@ -137,10 +77,10 @@ a { color: var(--color-focus); }
 
 .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .screens figure { margin: 0; }
-.screens img { width: 100%; max-width: 300px; margin-inline: auto; border-radius: 32px; box-shadow: 0 0 0 6px var(--color-ink), var(--shadow-card); }
+.screens img { width: 100%; max-width: 300px; margin-inline: auto; border-radius: 32px; border: 5px solid var(--color-accent); }
 figcaption { margin-top: var(--space-md); text-align: center; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
 .capture { margin: 0; }
-.capture img { border-radius: var(--radius-inner); box-shadow: var(--shadow-card); }
+.capture img { border: 3px solid var(--color-accent); border-radius: var(--radius-card); }
 
 /* demo */
 .seg { position: relative; display: inline-flex; padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule); }
@@ -153,7 +93,7 @@ figcaption { margin-top: var(--space-md); text-align: center; font-size: var(--t
 .seg__ind { position: absolute; top: var(--space-2xs); bottom: var(--space-2xs); left: 0; width: 0; border-radius: var(--radius-pill); background: var(--color-accent);
   transition: transform var(--dur-long) var(--ease-out); }
 .demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-md); align-items: start; }
-.panel { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule); }
+.panel { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); border: 2px solid var(--color-accent); }
 .lbl { display: block; margin: var(--space-md) 0 var(--space-xs); font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
 .lbl:first-child { margin-top: 0; }
 input, textarea { width: 100%; padding: var(--space-sm) var(--space-md); border: 1.5px solid var(--color-rule); border-radius: var(--radius-inner); background: var(--color-paper-2); color: var(--color-ink); }
@@ -177,7 +117,7 @@ textarea { resize: vertical; }
 .results .nm span { font-size: var(--text-xs); color: var(--color-muted); }
 
 /* the verdict: the app's bottom sheet and ProductVerdictContent */
-.sheet { position: sticky; top: var(--space-lg); min-height: 320px; padding: 0 var(--space-md) var(--space-md); border-radius: 30px; background: var(--color-paper); box-shadow: var(--shadow-card); }
+.sheet { position: sticky; top: var(--space-lg); min-height: 320px; padding: 0 var(--space-md) var(--space-md); border-radius: 30px; background: var(--color-paper); border: 2px solid var(--color-accent); }
 .grab { width: 40px; height: 4px; margin: var(--space-sm) auto; border-radius: 4px; background: var(--color-rule); }
 .sheet__empty { display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-lg) var(--space-sm); text-align: center; }
 .sheet__title { font: 800 var(--text-xl) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); }
@@ -207,10 +147,6 @@ textarea { resize: vertical; }
 .concern[aria-expanded="true"] .more { display: block; }
 .ok { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md) var(--space-2xs); font-weight: 600; color: var(--color-good-ink); }
 .src { margin-top: var(--space-sm); text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
-/* the same character moment as the story: the pea arrives with its new face */
-@media (prefers-reduced-motion: no-preference) {
-  .vhead .pea-slot svg { animation: pea-in var(--dur-long) var(--ease-spring) both; transform-origin: 50% 90%; }
-}
 
 /* rules */
 .limits { width: 100%; max-width: 880px; margin-top: var(--space-lg); border-collapse: collapse; font-size: var(--text-md); }
@@ -239,113 +175,46 @@ textarea { resize: vertical; }
 /* ---------- narrow screens ---------- */
 @media (max-width: 60rem) {
   .nav__links { display: none; }
-  .story__in, .split, .demo { grid-template-columns: minmax(0, 1fr); }
-  .story__art { min-height: 360px; order: -1; }
+  .split, .demo { grid-template-columns: minmax(0, 1fr); }
   .sheet { position: static; }
 }
 @media (max-width: 40rem) {
   .screens { grid-template-columns: minmax(0, 1fr); }
   .screens img { max-width: 260px; }
-  .story__art { min-height: 320px; }
-  .chips li { font-size: var(--text-xs); }
-  .bubble { font-size: var(--text-md); }
 }
 
-/* ---------- more motion: small character moments, all off under reduced motion ---------- */
-.story__rail { display: none; }
-.zzz { display: inline-flex; margin-left: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
-.zzz i { font-style: normal; }
-.pea, .wordmark .pea-slot { cursor: pointer; }
-
+/* ---------- motion: the app's springs. The peas and the story move in paper.js and story.js ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* the peas breathe, and hop when tapped */
-  .pea svg { animation: breathe 3.6s var(--ease-in-out) infinite; transform-origin: 50% 95%; }
-  .pea--hello svg { animation: pea-in var(--dur-long) var(--ease-spring) both, breathe 3.6s var(--ease-in-out) var(--dur-long) infinite; }
-  @keyframes breathe { 0%, 100% { scale: 1 1; } 50% { scale: 1.025 0.975; } }
-  .hop svg, .hop.pea-slot svg { animation: hop 520ms var(--ease-out); transform-origin: 50% 95%; }
-  @keyframes hop { 0% { translate: 0 0; scale: 1 1; } 18% { scale: 1.1 0.88; } 45% { translate: 0 -22%; scale: 0.94 1.06; } 75% { translate: 0 0; scale: 1.06 0.94; } 100% { translate: 0 0; scale: 1 1; } }
-
-  /* the speech bubble pops in after the pea, then bobs */
-  .bubble { animation: bubble-in 480ms var(--ease-spring) 300ms both, bob 4s var(--ease-in-out) 800ms infinite; transform-origin: 0% 100%; }
-  @keyframes bubble-in { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
-  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-
-  /* label words float around the pea, each on its own beat */
-  .chips li { animation: bob 3.4s var(--ease-in-out) infinite; }
-  .chips li:nth-child(2) { animation-delay: -0.9s; animation-duration: 3.9s; }
-  .chips li:nth-child(3) { animation-delay: -1.7s; animation-duration: 3.1s; }
-  .chips li:nth-child(4) { animation-delay: -2.4s; animation-duration: 4.2s; }
-
-  /* buttons lift */
-  .btn { transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
-  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-  .btn:active { transform: scale(0.97); }
-
-  /* the sleepy footer pea snores */
-  .zzz i { display: inline-block; animation: snore 2.8s var(--ease-out) infinite; opacity: 0; }
-  .zzz i + i { animation-delay: 1.4s; font-size: 0.8em; }
-  @keyframes snore { 0% { opacity: 0; transform: translate(0, 4px) scale(0.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -14px) scale(1.1); } }
-
-  /* demo: results drop in one by one, the verdict sheet springs up, reasons follow */
-  .results li { animation: rise 320ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
-  .v .vhead { animation: rise 420ms var(--ease-spring) both; }
-  .verdict-word { animation: pop 380ms var(--ease-spring) 200ms both; }
-  .concern { animation: rise 340ms var(--ease-out) both; animation-delay: calc(260ms + var(--i, 0) * 70ms); }
+  .arrive { opacity: 0; transform: translateY(26px) scale(0.94); }
+  .arrive.is-in { opacity: 1; transform: none; transition: opacity 200ms calc(var(--i, 0) * 110ms), transform 620ms var(--ease-pop) calc(var(--i, 0) * 110ms); }
+  .results li { animation: rise 320ms var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  .v .vhead { animation: rise 520ms var(--ease-pop) both; }
+  .verdict-word { animation: pop 520ms var(--ease-pop) 200ms both; }
+  .concern { animation: rise 420ms var(--ease-pop) both; animation-delay: calc(260ms + var(--i, 0) * 110ms); }
   .concern[aria-expanded="true"] .more { animation: rise 260ms var(--ease-out) both; }
-  .sheet__empty .pea-slot svg { animation: breathe 3.6s var(--ease-in-out) infinite; transform-origin: 50% 95%; }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-
-  /* partner tiles wiggle on hover */
-  .partners li:hover .letter { animation: wiggle 500ms var(--ease-out); }
-  @keyframes wiggle { 25% { rotate: -8deg; } 50% { rotate: 6deg; } 75% { rotate: -3deg; } }
 }
 
-/* scroll: the phones fan out, the capture settles, the rules rows slide in */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .screens figure, .capture, .limits tbody tr, .partners li { animation: linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .screens figure { animation-name: fan-mid; }
-    @media (min-width: 40rem) {
-      .screens figure:nth-child(1) { animation-name: fan-left; }
-      .screens figure:nth-child(3) { animation-name: fan-right; }
-    }
-    .capture { animation-name: settle; }
-    .limits tbody tr, .partners li { animation-name: slide-in; }
-    @keyframes fan-left { from { transform: translate(40%, 12%) rotate(8deg); opacity: 0; } to { transform: rotate(-3deg); opacity: 1; } }
-    @keyframes fan-mid { from { transform: translateY(16%); opacity: 0; } to { transform: none; opacity: 1; } }
-    @keyframes fan-right { from { transform: translate(-40%, 12%) rotate(-8deg); opacity: 0; } to { transform: rotate(3deg); opacity: 1; } }
-    @keyframes settle { from { transform: perspective(1200px) rotateX(14deg) scale(0.9); opacity: 0.3; } to { transform: none; opacity: 1; } }
-    @keyframes slide-in { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
-
-    /* story progress: four dots in the verdict colours fill as you scroll */
-    @media (min-width: 40rem) {
-      .story__rail { position: absolute; right: var(--space-lg); top: 50%; z-index: var(--z-sticky); display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; translate: 0 -50%; }
-      .story__rail li { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--color-rule);
-        animation: linear both; animation-timeline: --story; animation-range: contain 0% contain 100%; }
-      .story__rail li:nth-child(1) { --on: var(--color-accent); animation-name: rail-1; }
-      .story__rail li:nth-child(2) { --on: var(--color-dot-good); animation-name: rail-2; }
-      .story__rail li:nth-child(3) { --on: var(--color-dot-ok); animation-name: rail-3; }
-      .story__rail li:nth-child(4) { --on: var(--color-dot-closer); animation-name: rail-4; }
-      @keyframes rail-1 { 0%, 20% { background: var(--on); transform: scale(1.5); } 24%, 100% { background: var(--on); transform: none; } }
-      @keyframes rail-2 { 0%, 20% { background: var(--color-rule); transform: none; } 24%, 46% { background: var(--on); transform: scale(1.5); } 50%, 100% { background: var(--on); transform: none; } }
-      @keyframes rail-3 { 0%, 46% { background: var(--color-rule); transform: none; } 50%, 71% { background: var(--on); transform: scale(1.5); } 75%, 100% { background: var(--on); transform: none; } }
-      @keyframes rail-4 { 0%, 71% { background: var(--color-rule); transform: none; } 75%, 100% { background: var(--on); transform: scale(1.5); } }
-    }
-  }
-}
-
-/* ---------- launching soon ---------- */
+/* ---------- coming soon ---------- */
 .soon-bar { display: block; padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); text-align: center; font-size: var(--text-sm); text-decoration: none; }
 .soon-bar:hover { background: var(--color-accent-2); }
-.soon-bar:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
-.soon { padding-block: var(--section-gap-s); background: var(--color-butter); }
-.soon__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
-.soon__pea { width: clamp(140px, 16vw, 200px); }
-.soon h2 { font-size: var(--text-display-s); }
-.soon .lead { max-width: 52ch; color: var(--color-ink-2); }
-.soon__tag { display: inline-block; margin-bottom: var(--space-sm); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-2); font-size: var(--text-sm); font-weight: 700; color: var(--color-accent); }
-@media (max-width: 40rem) { .soon__in { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-lg); } }
-@media (prefers-reduced-motion: no-preference) {
-  .soon__tag { animation: bob 3s var(--ease-in-out) infinite; }
+.soon-bar:focus-visible { outline: 2px solid var(--color-paper); outline-offset: -4px; }
+.tag { display: inline-block; margin-top: var(--space-lg); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-pea); font-size: var(--text-sm); font-weight: 700; color: var(--color-accent); }
+.soon { padding-block: var(--space-3xl); background: var(--color-butter); }
+.soon__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xl); align-items: center; }
+.soon h2 { max-width: 12ch; font-size: var(--text-display-s); }
+.soon .lead { margin-top: var(--space-md); max-width: 40ch; color: var(--color-ink); }
+.duo { display: flex; }
+.duo .pea { width: clamp(140px, 19vw, 260px); }
+
+@media (max-width: 60rem) {
+  .verdicts { grid-template-columns: minmax(0, 1fr); }
+  .soon__in { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .story--live .story__text { height: auto; align-content: start; padding-top: 80px; }
+  .story--live .beat { align-self: start; padding-block: 0; }
+  .beat h1, .beat h2 { max-width: 14ch; font-size: clamp(2.1rem, 9vw, 3.25rem); }
+  .beat .lead { margin-top: var(--space-xs); font-size: var(--text-md); }
+  .story .row { margin-top: var(--space-md); }
+  .story--live .dots { bottom: auto; position: static; grid-area: 2 / 1; display: none; }
 }

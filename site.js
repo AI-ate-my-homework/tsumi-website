@@ -6,38 +6,16 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- peas and faces: <span data-pea="Joy" data-size="340" data-wave> ----
-  function draw(root) {
-    root.querySelectorAll('[data-pea]').forEach((el) => {
-      el.innerHTML = U.pea(el.dataset.pea, { size: +el.dataset.size || 64, wave: el.hasAttribute('data-wave'), label: false });
-    });
+  // ---- peas and faces, in the app's cut-paper style (paper.js) ----
+  const P = window.TsumiPaper;
+  P.mount();
+  document.addEventListener('click', (e) => { const p = e.target.closest('[data-pea]'); if (p) P.hop(p); });
+
+  // ---- things arrive as they do in the app: a short spring, one after the other ----
+  if ('IntersectionObserver' in window && !still()) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); const p = e.target.querySelector('[data-pea]'); if (p) P.hop(p); } }), { threshold: 0.2 });
+    document.querySelectorAll('.verdict, .screens figure, .capture, .partners li, .duo').forEach((el) => { el.classList.add('arrive'); el.style.setProperty('--i', [...el.parentElement.children].indexOf(el)); io.observe(el); });
   }
-  draw(document);
-
-  // ---- the peas' eyes follow the pointer ----
-  let raf = 0;
-  addEventListener('pointermove', (e) => {
-    if (still() || raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      for (const svg of document.querySelectorAll('.pea svg')) {
-        const r = svg.getBoundingClientRect();
-        if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
-        const eyes = svg.querySelector('.ts-eyes'); if (!eyes) continue;
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.56);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400);
-        eyes.style.translate = `${(dx / d) * 6 * k}px ${(dy / d) * 4 * k}px`;
-      }
-    });
-  }, { passive: true });
-
-  // ---- tap a pea and it hops ----
-  document.addEventListener('click', (e) => {
-    const p = e.target.closest('.pea, .wordmark .pea-slot');
-    if (!p || still()) return;
-    p.classList.remove('hop'); void p.offsetWidth; p.classList.add('hop');
-  });
-  document.addEventListener('animationend', (e) => { if (e.animationName === 'hop') e.target.closest('.hop')?.classList.remove('hop'); });
 
   // ---- tabs: the dark pill slides to the selected one ----
   const tabs = [$('tab-search'), $('tab-paste')];
@@ -117,7 +95,7 @@
       if (!found.length) { ul.innerHTML = '<li class="hint">No product with those words. Try fewer words, or paste the label.</li>'; return; }
       ul.innerHTML = found.map((p, i) => {
         const a = grade(p); const tr = U.tier(a.grade, a.score && a.score.score);
-        return `<li style="--i:${i}"><button type="button" data-i="${i}">${U.face(tr.mood, 36)}
+        return `<li style="--i:${i}"><button type="button" data-i="${i}">${P.face(tr.mood, 36)}
           <span class="nm"><strong>${esc(p.title)}</strong><span>${esc(tr.word)}, from ${sourceName(p)}</span></span></button></li>`;
       }).join('');
       ul.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
@@ -162,13 +140,14 @@
           <span><strong>${esc(U.reason(x.id))}</strong><span>${esc(x.headline)}</span>
           <span class="more">${esc(x.detail)}${x.source ? ` Source: ${esc(x.source)}.` : ''}</span></span></button>`).join('')
       : a.grade === 'GREY' ? '<p class="cap">Not enough on the label to rate it. Add the ingredients or the numbers.</p>'
-      : `<p class="ok">${U.face('Happy', 28)}Nothing on the label crossed a limit.</p>`;
+      : `<p class="ok">${P.face('Happy', 28)}Nothing on the label crossed a limit.</p>`;
     const el = $('verdict');
     el.innerHTML = `<div class="grab"></div><div class="v v--${tr.key}">
-      <div class="vhead"><span class="pea-slot">${U.pea(tr.mood, { size: 64 })}</span>
+      <div class="vhead"><span class="pea-slot" data-pea="${tr.mood}" data-size="72"></span>
         <div class="who"><strong>${esc(title)}</strong><span class="verdict-word">${esc(tr.word)}</span></div>
         ${score != null ? `<div class="vscore"><strong>${score}</strong>out of 100</div>` : ''}</div>
       ${cap}<div>${rows}</div><p class="src">${esc(source)}${a.kind === 'NUTRITION_ONLY' ? ' Rated from the numbers alone: no ingredient list.' : ''}</p></div>`;
+    P.mount(el); P.hop(el.querySelector('[data-pea]'));
     el.querySelectorAll('.concern').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
     const sc = el.querySelector('.vscore strong');
     if (sc && !still()) {

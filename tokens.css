@@ -7,6 +7,8 @@
   --text-giant: clamp(7rem, 23vw, 22rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  /* Compose spring(dampingRatio 0.55, StiffnessMediumLow), as the app's bubbles and tiles pop */
+  --ease-pop: linear(0, 0.12 6%, 0.42 14%, 0.78 23%, 1.03 32%, 1.12 39%, 1.12 45%, 1.05 56%, 0.99 67%, 0.985 75%, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 1240px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;

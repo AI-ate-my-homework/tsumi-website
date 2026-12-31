@@ -7,14 +7,22 @@
 <meta name="description" content="Tsumi puts a face on every product in Blinkit, Zepto, Swiggy Instamart and BigBasket, from the label, with the reasons.">
 <meta property="og:title" content="Tsumi: know what’s in your cart">
 <meta property="og:description" content="A face on every grocery product, before you add it.">
-<meta property="og:image" content="img/icon.png">
-<meta name="theme-color" content="#F7F3E9">
+<meta property="og:type" content="website">
+<!-- Link previews need full addresses: change these three if the site moves to another host. -->
+<meta property="og:url" content="https://ai-ate-my-homework.github.io/tsumi-website/">
+<meta property="og:image" content="https://ai-ate-my-homework.github.io/tsumi-website/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Tsumi, a green pea, and Chip, a yellow one, under three products with a face on each">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-ate-my-homework.github.io/tsumi-website/img/share.png">
+<meta name="theme-color" content="#B9DE84">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a class="soon-bar" href="#soon"><strong>The Android app is launching soon.</strong> Try the web version and the Chrome extension today.</a>
+<a class="soon-bar" href="#soon"><strong>The Android app is coming soon.</strong> Try the web version today.</a>
 
 <header class="nav">
   <div class="container nav__in">
@@ -31,88 +39,85 @@
 
 <main id="top">
 
-  <!-- The pea story: one pinned chapter. Without scroll-timeline support, with reduced motion or on a phone, the four stages are simply stacked. -->
-  <section class="story" aria-label="How Tsumi rates a product">
+  <!-- The app's welcome story (story.js draws it). Without JavaScript the five beats are simply stacked. -->
+  <section class="story" aria-label="How Tsumi works">
     <div class="story__pin">
-      <ol class="story__rail" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
-
-      <div class="story__stage story__stage--hello">
-        <div class="container story__in">
-          <div class="story__text">
-            <h1>Know what’s in your cart.</h1>
-            <p class="lead">A face on every product, before you add it.</p>
-            <a class="btn" href="#try">Try it on a product</a>
-          </div>
-          <div class="story__art">
-            <span class="bubble">Hi, I’m Tsumi!</span>
-            <span class="pea pea--hello" data-pea="Joy" data-size="340" data-wave></span>
-          </div>
+      <canvas id="scene" class="story__scene" aria-hidden="true"></canvas>
+      <div class="container story__text">
+        <div class="beat">
+          <h1>Know what’s in your cart.</h1>
+          <p class="lead">A face on every product, before you add it.</p>
+          <div class="row"><button class="btn" type="button" data-next>Open the pod</button><a class="btn btn--ghost" href="#try">Try a product</a></div>
         </div>
-      </div>
-
-      <div class="story__stage story__stage--good">
-        <div class="container story__in">
-          <div class="story__text">
-            <h2>Good choice.</h2>
-            <p class="lead">Quaker Oats: 1.8&nbsp;g sugar per 100&nbsp;g. Nothing on the label crosses a limit.</p>
-          </div>
-          <div class="story__art">
-            <span class="giant" aria-hidden="true">1.8&nbsp;g</span>
-            <span class="pea" data-pea="Joy" data-size="340"></span>
-            <ul class="chips" aria-label="From the Quaker Oats label">
-              <li>whole grain rolled oats</li><li>calcium carbonate</li><li>iron</li><li>folic acid</li>
-            </ul>
-          </div>
+        <div class="beat">
+          <h2>The front says multigrain.</h2>
+          <p class="lead">Big letters, nice picture. Looks like the good one.</p>
+          <div class="row"><button class="btn" type="button" data-next>Flip the pack</button></div>
         </div>
-      </div>
-
-      <div class="story__stage story__stage--check">
-        <div class="container story__in">
-          <div class="story__text">
-            <h2>Worth a check.</h2>
-            <p class="lead">Britannia NutriChoice Digestive: 10&nbsp;g saturated fat per 100&nbsp;g. One thing is high.</p>
-          </div>
-          <div class="story__art">
-            <span class="giant" aria-hidden="true">10&nbsp;g</span>
-            <span class="pea" data-pea="Meh" data-size="340"></span>
-            <ul class="chips" aria-label="From the NutriChoice Digestive label">
-              <li>refined palm oil</li><li>sugar</li><li>wheat bran (2.6%)</li><li>invert sugar syrup</li>
-            </ul>
-          </div>
+        <div class="beat">
+          <h2>Now turn it over.</h2>
+          <p class="lead">The side nobody reads, in print nobody can.</p>
+          <div class="row"><button class="btn" type="button" data-next>Show me</button></div>
         </div>
-      </div>
-
-      <div class="story__stage story__stage--closer">
-        <div class="container story__in">
-          <div class="story__text">
-            <h2>Take a closer look.</h2>
-            <p class="lead">Britannia Good Day Cashew: 22&nbsp;g sugar and 11&nbsp;g saturated fat per 100&nbsp;g. Two things are high.</p>
-          </div>
-          <div class="story__art">
-            <span class="giant" aria-hidden="true">22&nbsp;g</span>
-            <span class="pea" data-pea="Worried" data-size="340"></span>
-            <ul class="chips" aria-label="From the Good Day Cashew label">
-              <li>refined wheat flour (maida)</li><li>edible vegetable oil (palm)</li><li>sugar</li><li>invert syrup</li>
-            </ul>
-          </div>
+        <div class="beat">
+          <h2>It’s mostly maida.</h2>
+          <p class="lead">Ingredients are listed biggest first. Multigrain flour comes fourth.</p>
+          <div class="row"><button class="btn" type="button" data-next>Then what do I do?</button></div>
         </div>
+        <div class="beat">
+          <h2>Shop as usual.</h2>
+          <p class="lead">Tsumi puts a face on what you look at in Blinkit, Zepto, Instamart and BigBasket.</p>
+          <div class="row"><button class="btn" type="button" data-next>Oh, that’s easy</button></div>
+        </div>
+        <p class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
       </div>
-
     </div>
   </section>
 
-  <!-- Launching soon -->
+  <!-- The three verdicts, on real labels -->
+  <section id="faces" class="band">
+    <div class="container">
+      <h2>Three faces to learn.</h2>
+      <p class="lead">Real products, rated from their labels, per 100&nbsp;g.</p>
+      <ul class="verdicts">
+        <li class="verdict verdict--good">
+          <span class="pea" data-pea="Joy" data-size="150"></span>
+          <h3>Good choice</h3>
+          <p class="verdict__num" aria-hidden="true">1.8&nbsp;g sugar</p>
+          <p>Quaker Oats. Nothing on the label crosses a limit.</p>
+          <ul class="chips" aria-label="From the Quaker Oats label"><li>whole grain rolled oats</li><li>calcium carbonate</li><li>iron</li><li>folic acid</li></ul>
+        </li>
+        <li class="verdict verdict--check">
+          <span class="pea" data-pea="Meh" data-size="150"></span>
+          <h3>Worth a check</h3>
+          <p class="verdict__num" aria-hidden="true">10&nbsp;g saturated fat</p>
+          <p>Britannia NutriChoice Digestive. One thing is high.</p>
+          <ul class="chips" aria-label="From the NutriChoice Digestive label"><li>refined palm oil</li><li>sugar</li><li>wheat bran (2.6%)</li><li>invert sugar syrup</li></ul>
+        </li>
+        <li class="verdict verdict--closer">
+          <span class="pea" data-pea="Worried" data-size="150"></span>
+          <h3>Take a closer look</h3>
+          <p class="verdict__num" aria-hidden="true">22&nbsp;g sugar</p>
+          <p>Britannia Good Day Cashew, with 11&nbsp;g saturated fat too. Two things are high.</p>
+          <ul class="chips" aria-label="From the Good Day Cashew label"><li>refined wheat flour (maida)</li><li>edible vegetable oil (palm)</li><li>sugar</li><li>invert syrup</li></ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Coming soon -->
   <section id="soon" class="soon">
     <div class="container soon__in">
-      <span class="pea soon__pea" data-pea="Happy" data-size="200"></span>
       <div>
-        <p class="soon__tag">Coming soon to Google Play</p>
-        <h2>The app is launching soon.</h2>
-        <p class="lead">Meanwhile, you can use Tsumi right now: check any product on this website, or add the extension to Chrome and see the faces on Blinkit, Zepto, Swiggy Instamart and BigBasket.</p>
+        <h2>Coming soon to Google Play.</h2>
+        <p class="lead">The Android app is nearly ready. Until then, check any product right here, with the same rules.</p>
         <div class="row">
           <a class="btn" href="#try">Try the web version</a>
-          <a class="btn btn--ghost" href="#laptop">Get the Chrome extension</a>
         </div>
+      </div>
+      <div class="duo">
+        <span class="pea" data-pea="Joy" data-who="Tsumi" data-size="260" data-wave></span>
+        <span class="pea" data-pea="Joy" data-who="Chip" data-size="260"></span>
       </div>
     </div>
   </section>
@@ -121,11 +126,11 @@
   <section id="phone" class="band">
     <div class="container">
       <h2>On your phone, over the grocery app.</h2>
-      <p class="lead">Works on Blinkit, Zepto, Swiggy Instamart and BigBasket. Coming to Google Play.</p>
+      <p class="lead">Works on Blinkit, Zepto, Swiggy Instamart and BigBasket. Coming soon to Google Play.</p>
       <div class="screens">
-        <figure><img src="img/app-welcome.png" alt="Tsumi welcome screen: know what’s in your cart" width="540" height="1200" loading="lazy"><figcaption>Three faces to learn.</figcaption></figure>
-        <figure><img src="img/app-verdict.png" alt="Tsumi product card: sweetened cereal, 24 out of 100, high sugar, highly processed, with two swaps" width="540" height="1200" loading="lazy"><figcaption>The card over a product.</figcaption></figure>
-        <figure><img src="img/app-home.png" alt="Tsumi home: the weekly shopping score, level and streak" width="540" height="1200" loading="lazy"><figcaption>Your week, scored.</figcaption></figure>
+        <figure><img src="img/app-welcome.png" alt="Tsumi welcome story: Tsumi and Chip hold up a pack whose first ingredient is maida" width="540" height="1200" loading="lazy"><figcaption>Meet Tsumi and Chip.</figcaption></figure>
+        <figure><img src="img/app-how.png" alt="Tsumi: every product gets a face, tap it to see why" width="540" height="1200" loading="lazy"><figcaption>Every product gets a face.</figcaption></figure>
+        <figure><img src="img/app-home.png" alt="Tsumi home: the weekly shopping score, level, streak and a food story" width="540" height="1200" loading="lazy"><figcaption>Your week, scored.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -134,7 +139,7 @@
   <section id="try" class="band band--tint">
     <div class="container">
       <h2>Try it on a real product.</h2>
-      <p class="lead">The same rules as the app, on 11,973 Indian products.</p>
+      <p class="lead">The same rules as the app, on nearly 12,000 Indian products.</p>
 
       <div class="seg" role="tablist" aria-label="Demo">
         <span class="seg__ind" aria-hidden="true"></span>
@@ -189,8 +194,7 @@
       <div>
         <h2>On your laptop, in Chrome.</h2>
         <p class="lead">The same dots on the grocery websites. Hover one for the reasons.</p>
-        <a class="btn" id="get-ext" href="#laptop">Add to Chrome</a>
-        <p class="hint" id="get-ext-note">Coming to the Chrome Web Store.</p>
+        <p class="tag">Coming soon to the Chrome Web Store</p>
       </div>
       <figure class="capture">
         <img src="img/ext-blinkit.jpg" alt="Blinkit search results for Good Day cashew with a Tsumi dot on every product, and the Tsumi card open on Good Day Pista Badam: take a closer look, 52 out of 100, high saturated fat, high sugar, refined flour" width="1600" height="904" loading="lazy">
@@ -238,7 +242,7 @@
 
 <footer class="foot">
   <div class="container foot__in">
-    <a class="wordmark" href="#top"><span class="pea-slot" data-pea="Sleepy" data-size="30"></span>Tsumi<span class="zzz" aria-hidden="true"><i>z</i><i>z</i></span></a>
+    <a class="wordmark" href="#top"><span class="pea-slot" data-pea="Sleepy" data-size="30"></span>Tsumi</a>
     <p>General information from product labels, not medical advice. Product data from a team-built list and <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> (ODbL 1.0). Brand names belong to their owners.</p>
     <p><a href="https://ai-ate-my-homework.github.io/Tsumi-privacy/">Privacy policy</a></p>
   </div>
@@ -247,6 +251,8 @@
 <script src="ui/tsumi-ui.js"></script>
 <script src="engine/tsumi-engine.js"></script>
 <script src="engine/tsumi-match.js"></script>
+<script src="paper.js"></script>
+<script src="story.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
