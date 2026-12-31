@@ -13,7 +13,7 @@
 
   const POD = 0, FRONT = 1, BACK = 2, READ = 3, SHELF = 4;
   const BEATS = [
-    { who: 'Tsumi', line: 'Psst. We’re in here.', tsumi: 'Happy', chip: 'Sleepy', sky: C.pea },
+    { who: 'Tsumi', line: 'Psst. We’re in here.', tsumi: 'Happy', chip: 'Sleepy', sky: C.peaSoft },
     { who: 'Chip', line: 'Dinner’s sorted. It says multigrain!', tsumi: 'Meh', chip: 'Joy', sky: C.butter },
     { who: 'Tsumi', line: 'Now the side nobody reads. What’s it mostly made of?', tsumi: 'Happy', chip: 'Meh', sky: C.blush },
     { who: 'Chip', line: 'Maida?! The front never said that.', tsumi: 'Happy', chip: 'Worried', sky: C.blush },
@@ -71,15 +71,15 @@
     W = cv.clientWidth; H = cv.clientHeight; dpr = min(2, devicePixelRatio || 1, Math.sqrt(4.2e6 / (W * H || 1)));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     const wide = W >= 960, w = wide ? min(560, W * 0.44) : min(W, 460), top = wide ? 0 : Math.max(...steps.map((s) => s.offsetTop + s.offsetHeight)) + 8;
-    const h = H - top, floorY = top + h * (wide ? 0.84 : 0.86), ground = floorY + (H - floorY) * 0.42;
-    set = { wide, w, x: wide ? W * 0.72 - w / 2 : (W - w) / 2, top, h, floor: floorY, ground, pea: min(w * 0.36, h * 0.4), podW: min(w * 0.86, h * 1.05) };
-    const s = set; s.cx = s.x + s.w / 2; s.peaTop = H - s.ground + s.pea * 0.94; s.hold = s.peaTop * 0.95; s.packH = clamp(h - s.hold - (wide ? 150 : 92), 120, wide ? 380 : 290);
+    const h = H - top, floorY = top + h * (wide ? 0.84 : 0.79), ground = floorY + (H - floorY) * 0.42;
+    set = { wide, w, x: wide ? W * 0.72 - w / 2 : (W - w) / 2, top, h, floor: floorY, ground, pea: min(w * 0.36, h * 0.4), podW: min(w * 0.64, h * 0.74), nest: 0 };
+    const s = set; s.nest = s.podW * 0.2 / s.w; s.cx = s.x + s.w / 2; s.peaTop = H - s.ground + s.pea * 0.94; s.hold = s.peaTop * 0.95; s.packH = clamp(h - s.hold - (wide ? 150 : 92), 120, wide ? 380 : 290);
     const box = cv.getBoundingClientRect(), rs = steps.flatMap((e) => [...e.children].map((k) => k.getBoundingClientRect()));
     s.text = wide ? [Math.min(...rs.map((r) => r.left)) - 24, Math.min(...rs.map((r) => r.top)) - box.top - 24, Math.max(...rs.map((r) => r.right)) + 24, Math.max(...rs.map((r) => r.bottom)) - box.top + 24] : null;
     s.tile = min(wide ? 108 : 84, h * 0.2); lift.v = lift.to = clear();
   }
   /** How high the speech bubble rides: just above whatever is tallest on the counter. */
-  function clear() { const s = set; return 10 + (beat === POD ? H - s.ground + s.podW * 0.5 : beat <= READ ? s.hold + s.packH : s.peaTop + s.tile + 8); }
+  function clear() { const s = set; return 10 + (beat === POD ? H - s.ground + s.podW * 0.2 + s.pea * 0.74 : beat <= READ ? s.hold + s.packH : s.peaTop + s.tile + 8); }
 
   /* ---------- drawing ---------- */
   function draw(t) {
@@ -88,65 +88,48 @@
     // The sky: a new colour opens like an iris over the one before.
     const p = under === sky ? 1 : iris.v, mx = s.cx, my = s.top + s.h * 0.5, r = p * hypot(max(mx, W - mx), max(my, H - my)) * 1.08;
     ctx.fillStyle = p < 1 ? under : sky; ctx.fillRect(0, 0, W, H);
-    if (p < 1) { [C.forest, C.amber, C.tomato, C.paper].forEach((c, i) => pen.circle(mx, my, r + 14 * u * (4 - i), c)); pen.circle(mx, my, r, sky); }
+    if (p < 1) { pen.circle(mx, my, r + 14 * u, C.paper); pen.circle(mx, my, r, sky); }
     const pale = mix(sky, C.paper, 0.3), band = min(230 * u, max(s.w, s.h) * 0.42);
     pen.circle(mx, my, min(band, r), pale);
-    if (p >= 1) for (let k = 0; k < 6; k++) { const q = band + (32 + k * 24) * u; pen.arc(mx - q, my - q, q * 2, q * 2, 190 + k * 29, 17, pale, 9 * u); }
-    pen.flecks(-10, s.wide ? 20 : s.top, W + 20, (H - s.top) * 0.85, 33 * u, t, [C.tomato, C.paper, C.amber, C.forest, C.paper, C.peaDeep], s.wide ? 0.42 : 0.6, u, s.text);
 
-    // The counter, and the jars behind it.
+    // The counter.
     ctx.fillStyle = '#E9D9B8'; ctx.fillRect(0, s.floor + 2, W, H - s.floor); pen.rect(-8, s.floor, W + 16, 5, C.forest);
-    for (let i = 0, n = Math.ceil(W / (54 * u)); i < n; i++) { const y = s.floor + (H - s.floor) * (0.28 + (i % 3) * 0.25); pen.line((14 + i * 54) * u, y, (36 + i * 54) * u, y, '#C9AC72', 3); }
-    kitchen(s, u);
-
-    // The pod, shaking until it opens.
-    const podY = s.ground - s.podW * 0.2, bits = [C.tomato, C.paper, C.amber, C.forest];
-    if (o < 0.05) pen.ticks(s.cx, podY, s.podW * 0.52, s.podW * 0.29, t, C.tomato, C.paper, 4);
-    pen.streaks(s.cx, podY, s.w * 0.95, clamp((o - 0.2) / 0.8), open.to === 1 ? bits : [], open.to === 1 ? 30 : 0);
-    if (beat === READ) pen.ticks(s.cx, H - s.hold - s.packH / 2, s.packH * 0.56, s.packH * 0.62, t, C.tomato, C.paper, 4);
-    pod(s.cx, s.ground, s.podW, o, o === 0 && !P.reduced() && t % 2.6 < 0.5 ? sin(t * 38) * 2.2 : 0, t);
+    // The pod rocks like a cradle, with the two of them looking out over the edge until it is time to hop out.
+    const rock = o === 0 && !P.reduced() ? sin(t * 1.7) * 2 : 0;
+    pod(s, o, rock, false);
 
     // Pack and shelf stand behind the peas, who hold the pack up between them.
     if (pack.v > 0.02) snack(s, pack.v, t);
     if (shelf.v > 0.02) shelfRow(s);
 
-    // The peas leave the pod on an arc, one after the other.
-    if (o > 0.05) {
+    // The peas leave the pod on an arc, one after the other, growing to full size on the way.
+    {
       const pt = clamp((o - 0.25) / 0.6), pc = clamp((o - 0.4) / 0.6), hop = P.hopAt(P.reduced() ? 0 : P.hopPhase(now - hopAtT));
       const [lt, st] = b.who === 'Tsumi' ? hop : [0, 0], [lc, sc] = b.who === 'Chip' ? hop : [0, 0], at = (q, from, end) => s.x + s.w * (from + (end - from) * q);
       const arcT = 4 * pt * (1 - pt), arcC = 4 * pc * (1 - pc), holding = beat >= FRONT && beat <= READ, talk = P.talkAt(b.line, now - saidAt);
       P.drawPea(pen, 'Tsumi', { mood: b.tsumi, lift: lt * 0.5 + arcT * 0.9, squash: st - 0.5 * arcT, lean: -10 * arcT, gaze: [holding || b.who === 'Chip' ? 1 : 0.3, 0], blink: P.reduced() ? 0 : P.blinkAt(t),
-        talk: b.who === 'Tsumi' ? talk : 0, armL: lt, armR: o < 1 ? lt : beat === SHELF ? 0.85 : 1 }, at(pt, 0.42, 0.2), s.ground, s.pea);
+        talk: b.who === 'Tsumi' ? talk : 0, armL: lt, armR: o < 1 ? lt : beat === SHELF ? 0.85 : 1 }, at(pt, 0.5 - s.nest, 0.2), s.ground - s.podW * 0.2 * (1 - pt), s.pea * (0.78 + 0.22 * pt), null, pt > 0);
       P.drawPea(pen, 'Chip', { mood: b.chip, lift: lc * 0.5 + arcC * 0.9, squash: sc - 0.5 * arcC, lean: beat === READ ? 9 : 10 * arcC, gaze: [-1, beat === READ ? 0.4 : 0], blink: P.reduced() ? 0 : P.blinkAt(t, 1.7),
-        talk: b.who === 'Chip' ? talk : 0, armL: holding && o >= 1 ? 1 : lc, armR: beat === READ ? 1 : lc }, at(pc, 0.58, 0.79), s.ground, s.pea);
+        talk: b.who === 'Chip' ? talk : 0, armL: holding && o >= 1 ? 1 : lc, armR: beat === READ ? 1 : lc }, at(pc, 0.5 + s.nest, 0.79), s.ground - s.podW * 0.235 * (1 - pc), s.pea * (0.74 + 0.26 * pc), null, pc > 0);
     }
+    pod(s, o, rock, true);
     speech(s, b);
   }
 
-  function kitchen(s, u) {
-    const y = s.wide ? max(s.floor * 0.24, 66 * u + 84) : s.top + (s.floor - s.top) * 0.27, k = s.wide ? u : u * 0.8, x0 = s.cx - 180 * k;
-    pen.rect(x0 + 28 * k, y, 304 * k, 8 * k, C.forest, 3 * k);
-    for (const [x, w, h, color, level] of [[44, 40, 52, '#E39A2D', 0.7], [94, 32, 38, '#5DAE4B', 0.55], [210, 44, 58, '#E5553F', 0.62], [266, 36, 44, '#E9C25A', 0.8]]) {
-      pen.rect(x0 + (x + 5) * k, y - h * k, w * k, h * k, C.forest, 5 * k); pen.rect(x0 + x * k, y - h * k, w * k, h * k, C.paper, 5 * k);
-      pen.rect(x0 + x * k, y - h * level * k, w * k, h * level * k, color); pen.rect(x0 + (x + 2) * k, y - (h + 7) * k, (w - 2) * k, 9 * k, C.forest, 3 * k);
-    }
-  }
-
-  const POD_SHAPE = 'M2 50C24 8 74 -4 122 8C160 16 184 34 198 50C176 84 128 98 82 90C44 84 16 70 2 50Z', POD_SIDE = 'M2 50C44 78 140 82 198 50C176 84 128 98 82 90C44 84 16 70 2 50Z';
-  function slit(h) { // from tip to tip, opening like an eye
-    const p = []; for (let i = 0; i <= 50; i++) { const q = i / 50, o = 1 - q; p.push(o * o * 12 + 2 * o * q * 96 + q * q * 188, 50 - 4 * o * q * h); }
-    for (let i = 0; i <= 50; i++) { const q = i / 50, o = 1 - q; p.push(o * o * 188 + 2 * o * q * 100 + q * q * 12, 50 + 4 * o * q * h); } return p;
-  }
-  function pod(x, y, width, o, wiggle, t) {
-    const gone = clamp((o - 0.6) / 0.4), k = width / 200 * (1 - gone); if (gone >= 1) return;
+  const POD_BACK = 'M12 42C46 22 154 22 188 42C154 64 46 64 12 42Z';
+  const POD_FRONT = 'M14 40C52 60 148 60 186 40C194 36 200 42 197 52C188 80 150 97 100 97C50 97 12 80 3 52C0 42 6 36 14 40Z';
+  const POD_RIM = Array.from({ length: 41 }, (_, i) => { const q = i / 40, o = 1 - q, b = (a, c, d, e) => o * o * o * a + 3 * o * o * q * c + 3 * o * q * q * d + q * q * q * e; return [b(12, 52, 148, 188), b(41, 62, 62, 41)]; }).flat();
+  /** A plump little pod, open like a cradle, on a 200 x 100 board. The back goes behind the peas and the [front] over them. */
+  function pod(s, o, rock, front) {
+    const k = s.podW / 200 * (1 - clamp((o - 0.45) / 0.35)); if (k <= 0) return;
     pen.with((c) => {
-      c.translate(x, y); c.rotate(wiggle * PI / 180); c.scale(k, k); c.translate(-100, -92);
-      pen.with(() => { c.translate(5, 4); pen.fill(POD_SHAPE, C.forest); });
-      pen.fill(POD_SHAPE, '#5DAE4B'); pen.fill(POD_SIDE, '#2F7A3A');
-      for (const [a, b] of [[46, 30], [70, 18], [120, 20], [150, 32]]) pen.line(a, b, a + 13, b - 3, '#B9DE84', 4);
-      const wide = clamp(o / 0.45), h = 2 + 34 * wide;
-      pen.fill(slit(h + 5), C.paper); pen.fill(slit(h), C.forest);
-      if (wide > 0.3) pen.with(() => { const m = pen.trace([slit(h)], true); c.clip(); c.setTransform(m); pen.flecks(10, 10, 180, 80, 13, t, [C.tomato, C.paper, C.amber, '#9FD46A'], 0.7, 0.5); });
+      c.translate(s.cx, s.ground); c.scale(k, k);
+      if (!front) pen.fill(P.ellipse(4, 1, 58, 5), C.forest);
+      c.rotate(rock * PI / 180); c.translate(-100, -96);
+      if (!front) { pen.fill(POD_BACK, '#5DAE4B'); return; }
+      pen.fill(POD_FRONT, '#8CC96A');
+      pen.grain(POD_FRONT, '#6DB54C', 112, 100, 104, 72, 1); pen.stroke(POD_RIM, '#C9EBA3', 5);
+      pen.line(191, 42, 198, 29, C.peaDark, 5); pen.fill('M197 30C201 19 214 15 223 20C219 32 208 37 197 30Z', C.peaDeep);
     });
   }
 
@@ -162,7 +145,6 @@
       const mid = (w - 6) / 2;
       if (front) {
         pen.rect(0, h * 0.07, w - 6, 3, C.forest);
-        pen.flecks(w * 0.04, h * 0.42, w * 0.88, h * 0.54, w / 9, t, [C.butter, C.paper, C.amber], 0.7, w / 230);
         pen.circle(mid, h * 0.76, w * 0.3, C.butter); for (const [x, y] of [[-0.11, -0.04], [0.1, -0.06], [0, 0.06]]) pen.circle(mid + w * x, h * (0.76 + y), w * 0.1, C.amber);
         words('Crunchos', mid, h * 0.2, display(h * 0.115), '#FFFFFF', 'center');
         const f = max(12, h * 0.062); ctx.font = body(f, 700); const tw = ctx.measureText('Multigrain').width + 24;

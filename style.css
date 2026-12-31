@@ -37,7 +37,7 @@ a { color: var(--color-focus); }
 /* ---------- the welcome story (story.js) ---------- */
 .pea, .pea-slot { display: inline-block; line-height: 0; cursor: pointer; }
 .pea canvas, .pea-slot canvas { display: block; }
-.story { background: var(--color-pea); }
+.story { background: var(--color-good-soft); }
 .story__scene { display: none; }
 .story__text { padding-block: var(--space-3xl) var(--space-2xl); }
 .beat { padding-block: var(--space-lg); }

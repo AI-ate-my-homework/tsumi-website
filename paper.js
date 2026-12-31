@@ -1,6 +1,6 @@
 /*
  * The app's hand-cut look for the website, on canvas. A port of the Android code, with the same numbers:
- *   ui/CutPaper.kt  rough edges, flecks, ticks, streaks, iris     ui/Grain.kt    stippled shading
+ *   ui/CutPaper.kt  rough edges, iris                             ui/Grain.kt    stippled shading
  *   ui/PeaRig.kt    Tsumi and Chip, hops, blinks, talking         ui/Tsumi.kt    the small mood faces
  *   ui/screens/WelcomeStory.kt  the pod, the pack and the shelf (story.js puts them on the page)
  * One dp in the app is one CSS pixel here.
@@ -10,7 +10,7 @@
 
   const C = {
     forest: '#0F3B2A', ivory: '#F7F3E9', paper: '#FFFDF7', ink: '#1A231E', ink2: '#5B665F', line: '#E6E0D2',
-    pea: '#B9DE84', peaDeep: '#5DAE4B', peaDark: '#2F7A3A', butter: '#F6DE85', blush: '#F5C3BA', lilac: '#D8D3F4',
+    pea: '#B9DE84', peaSoft: '#E3F2CC', peaDeep: '#5DAE4B', peaDark: '#2F7A3A', butter: '#F6DE85', blush: '#F5C3BA', lilac: '#D8D3F4',
     sky: '#CFE5F4', tomato: '#E5553F', amber: '#E39A2D',
   };
   const TONE = {
@@ -128,37 +128,6 @@
       this.c.fillStyle = pat; this.c.fill(); this.c.setTransform(m);
     }
 
-    /** Dashes and dots of colour in the air, one per [gap] square. A few of them jump now and then. */
-    flecks(x, y, w, h, gap, t, colors, fill = 0.7, size = 1, clear = null) {
-      const cols = floor(w / gap), rows = floor(h / gap), c = this.c; c.lineCap = 'round';
-      for (let i = 0; i < cols * rows; i++) {
-        if (rand(i, 1) > fill) continue;
-        const hop = rand(i, 2) > 0.8 ? floor(t * 1.5 + rand(i, 3) * 5) : 0;
-        const px = x + (i % cols + 0.15 + 0.7 * rand(i, 4 + hop)) * gap, py = y + (floor(i / cols) + 0.15 + 0.7 * rand(i, 5 + hop)) * gap;
-        if (clear && px > clear[0] && px < clear[2] && py > clear[1] && py < clear[3]) continue; // keeps text readable
-        const len = (rand(i, 6) < 0.4 ? 0.5 : 3 + 5 * rand(i, 7)) * size / 2, a = rand(i, 8) * PI;
-        c.strokeStyle = colors[min(colors.length - 1, floor(rand(i, 9) * colors.length))]; c.lineWidth = (2.4 + 1.6 * rand(i, 10)) * size;
-        c.beginPath(); c.moveTo(px - cos(a) * len, py - sin(a) * len); c.lineTo(px + cos(a) * len, py + sin(a) * len); c.stroke();
-      }
-    }
-    /** Two broken rings around the thing to look at. */
-    ticks(x, y, rx, ry, t, a, b, width = 4) {
-      const turn = floor(t * 3) * 7;
-      for (let ring = 0; ring < 2; ring++) { const k = 1 + ring * 0.13;
-        for (let i = 0; i < 9; i++) this.arc(x - rx * k, y - ry * k, rx * 2 * k, ry * 2 * k, i * 40 + ring * 21 + turn * (ring ? -1 : 1), 11 + 12 * rand(i, ring), ring ? b : a, width); }
-    }
-    /** Tapered streaks thrown out; [p] runs 0 to 1 and leaves nothing behind. */
-    streaks(x, y, reach, p, colors, n = 22) {
-      if (p <= 0 || p >= 1) return;
-      const c = this.c;
-      for (let i = 0; i < n; i++) {
-        const a = (i + rand(i, 1) * 0.8) / n * 2 * PI, dx = cos(a), dy = sin(a), far = reach * (0.55 + 0.45 * rand(i, 2)) * (1 - (1 - p) * (1 - p));
-        const tail = far * (0.35 + 0.65 * p), w = (3 + 5 * rand(i, 3)) * (1 - p * 0.6) * reach / 260, hx = x + dx * far, hy = y + dy * far;
-        c.fillStyle = colors[i % colors.length];
-        c.beginPath(); c.moveTo(x + dx * tail, y + dy * tail); c.lineTo(hx - dy * w, hy + dx * w); c.lineTo(hx + dy * w, hy - dx * w); c.fill();
-        c.beginPath(); c.arc(hx, hy, w, 0, 7); c.fill();
-      }
-    }
   }
 
   /* ---------- the two peas, on a 200 x 200 board ---------- */
@@ -172,11 +141,11 @@
   };
 
   /** Draws a pea with its feet at x, y. Pose: mood, lift, squash, lean, gaze [x, y], blink, talk, armL, armR. */
-  function drawPea(pen, who, pose, x, y, size, tone) {
+  function drawPea(pen, who, pose, x, y, size, tone, shadow = true) {
     const own = LOOK[who], look = tone ? { ...own, base: tone[0], shade: tone[1], light: mix(tone[0], '#FFFFFF', 0.5) } : own;
     const { mood = 'Happy', lift = 0, squash = 0, lean = 0, gaze = [0, 0], blink = 0, talk = 0, armL = 0, armR = 0 } = pose;
     const s = size / 200, air = clamp(lift, 0, 1.2), sw = size * 0.36 * (1 - air * 0.45) * (1 + squash * 0.2);
-    pen.oval(x - sw + size * 0.05, y - size * 0.04, sw * 2, size * 0.075, C.forest); // one hard shadow, no blur
+    if (shadow) pen.oval(x - sw + size * 0.05, y - size * 0.04, sw * 2, size * 0.075, C.forest); // one hard shadow, no blur
     pen.with((c) => {
       c.translate(x, y - lift * size * 0.5); c.rotate(lean * PI / 180);
       c.scale(s * (1 + squash * 0.16), s * (1 - squash * 0.16)); c.translate(-100, -188);
