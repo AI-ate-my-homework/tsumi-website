@@ -139,6 +139,7 @@
       ? a.alerts.map((x, i) => `<button style="--i:${i}" class="concern" type="button" aria-expanded="false"><span class="ic ${icon(x.level)}" aria-hidden="true">!</span>
           <span><strong>${esc(U.reason(x.id))}</strong><span>${esc(x.headline)}</span>
           <span class="more">${esc(x.detail)}${x.source ? ` Source: ${esc(x.source)}.` : ''}</span></span></button>`).join('')
+      : a.kind === 'BABY_FOOD' ? '<p class="cap">Tsumi’s limits are for adults, so it doesn’t rate food for babies or toddlers.</p>'
       : a.grade === 'GREY' ? '<p class="cap">Not enough on the label to rate it. Add the ingredients or the numbers.</p>'
       : `<p class="ok">${P.face('Happy', 28)}Nothing on the label crossed a limit.</p>`;
     const el = $('verdict');

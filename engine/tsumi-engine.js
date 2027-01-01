@@ -441,6 +441,13 @@
         addedSugarG: ok(n.addedSugarG, 100), fatG: ok(n.fatG, 100), carbsG: ok(n.carbsG, 100) });
     }
 
+    // Food for babies and toddlers is not rated: the limits are for adults (the app's BabyFood.kt, same patterns).
+    const BABY_BRANDS = /\b(cerelac|nestum|lactogen|nestogen|lactodex|similac|isomil|dexolac|zerolac|farex|aptamil|enfamil|enfagrow|nusobee|gerber|amulspray|bebe burp|nestl[eé] nan\b|nan ?(pro|excella ?pro|optipro|lo ?lac|[1-4]\b)|slurrp farm.*(cereal|porridge))/;
+    const BABY_WORDS = /\b(infants?|toddlers?|newborns?|weaning|follow[- ]?(up|on) (formula|milk)|growing[- ]up (formula|milk))\b|\bbab(y|ies)\b(?! (corn|potato|carrot|spinach|palak|dill|onion|tomato|kale|beet|cucumber|brinjal|aubergine|mushroom|greens|leaf|leaves|radish|cabbage|gherkin|aloo|pak|bok))/;
+    const BABY_MONTHS = /\b\d{1,2} ?(\+|-|–|to) ?(\d{1,2} ?)?\+? ?months?\b|\b\d{1,2} ?months? ?\+|\b(from|after) \d{1,2} ?months?\b/;
+    const AGED = /\b(matured?|aged|cheese|cheddar|ham|vinegar)\b/;
+    const isBaby = (title) => { const t = String(title || '').toLowerCase(); return BABY_BRANDS.test(t) || BABY_WORDS.test(t) || (BABY_MONTHS.test(t) && !AGED.test(t)); };
+
     /** The single assessment of one product (the app's Assessment.assess). */
     function assess({ ingredients, nutrients, title = '' }) {
       const ing = ingredients && ingredients.trim() ? ingredients : null;
@@ -448,6 +455,7 @@
       if (n && Drinks.isDrink(title, ing)) n = Object.assign({}, n, { liquid: true });
       const hasNumbers = !!n && [n.sugarG, n.satFatG, n.sodiumMg, n.transFatG, n.energyKcal].some(nn);
       const grey = (kind, quality = null) => ({ grade: 'GREY', kind, alerts: [], score: null, quality });
+      if (isBaby(title)) return grey('BABY_FOOD');
       if (!ing && !hasNumbers) return grey('NO_DATA');
       const quality = ing ? Validator.validate(ing, title) : null;
       if (quality === 'NUTRITION_CONTAMINATION') return grey('DATA_QUALITY', quality);
